@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Эльнара — косметолог-эстетист</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;600;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f5f1ec;
+    --text: #1a1a1a;
+    --accent: #c8553d;
+    --muted: #6b6b6b;
+    --line: rgba(26,26,26,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 30px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    mix-blend-mode: difference;
+    color: white;
+  }
+  nav .logo { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; }
+  nav .back {
+    color: white;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav .back:hover { border-color: white; }
+
+  .hero {
+    min-height: 100vh;
+    padding: 150px 50px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(4rem, 15vw, 14rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin: 60px 0;
+  }
+  .hero-title .line { display: block; overflow: hidden; }
+  .hero-title .line span { display: inline-block; transform: translateY(100%); }
+  .hero-title .italic { font-style: italic; font-weight: 400; color: var(--accent); }
+  .hero-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+  .hero-bottom .col { font-size: 0.9rem; line-height: 1.6; }
+  .hero-bottom .col strong {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 18px 35px;
+    background: var(--text);
+    color: var(--bg);
+    text-decoration: none;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cta-btn:hover { background: var(--accent); transform: translateX(10px); }
+  .cta-btn .arrow { transition: transform 0.4s; }
+  .cta-btn:hover .arrow { transform: translateX(5px); }
+
+  .marquee {
+    padding: 40px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee-track span {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    padding: 0 40px;
+    font-style: italic;
+  }
+  .marquee-track span:nth-child(even) { color: var(--accent); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .about {
+    padding: 150px 50px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    position: sticky;
+    top: 150px;
+  }
+  .about-text {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+    line-height: 1.3;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+  }
+  .about-text .highlight { color: var(--accent); font-style: italic; }
+
+  .services-section {
+    position: relative;
+    height: 400vh;
+    background: var(--bg);
+  }
+  .services-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .services-header {
+    position: absolute;
+    top: 50px; left: 50px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    z-index: 10;
+  }
+  .scroll-progress {
+    position: absolute;
+    bottom: 50px; left: 50px; right: 50px;
+    height: 2px;
+    background: var(--line);
+    z-index: 10;
+  }
+  .scroll-progress-bar {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 70px; right: 50px;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: opacity 0.3s;
+  }
+  .scroll-hint .arrow-icon {
+    display: inline-block;
+    animation: slideRight 1.5s ease-in-out infinite;
+  }
+  @keyframes slideRight {
+    0%, 100% { transform: translateX(0); opacity: 0.5; }
+    50% { transform: translateX(8px); opacity: 1; }
+  }
+  .services-track {
+    display: flex;
+    gap: 40px;
+    padding: 0 50px;
+    will-change: transform;
+  }
+  .service-card {
+    flex-shrink: 0;
+    width: 450px;
+    height: 600px;
+    background: var(--text);
+    color: var(--bg);
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .service-card:hover { transform: scale(0.98); }
+  .service-card .num {
+    font-family: 'Fraunces', serif;
+    font-size: 8rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.3;
+  }
+  .service-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .service-card p { font-size: 1rem; line-height: 1.6; opacity: 0.8; }
+  .service-card .tag {
+    position: absolute;
+    top: 40px; right: 40px;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 8px 15px;
+    border: 1px solid rgba(245,241,236,0.3);
+    border-radius: 100px;
+  }
+
+  .advantages { padding: 150px 50px; border-top: 1px solid var(--line); }
+  .advantages-inner { max-width: 1200px; margin: 0 auto; }
+  .advantages-header { margin-bottom: 80px; }
+  .advantages-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin-top: 20px;
+  }
+  .advantages-title .italic { font-style: italic; color: var(--accent); }
+  .advantages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px 40px; }
+  .advantage { padding: 30px 0; border-top: 1px solid var(--line); }
+  .advantage-num {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--accent);
+    opacity: 0.3;
+    margin-bottom: 20px;
+  }
+  .advantage h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 15px;
+    letter-spacing: -0.01em;
+  }
+  .advantage p { font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
+
+  .gallery { padding: 150px 50px; border-top: 1px solid var(--line); }
+  .gallery-inner { max-width: 1200px; margin: 0 auto; }
+  .gallery-header { margin-bottom: 80px; }
+  .gallery-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin-top: 20px;
+  }
+  .gallery-title .italic { font-style: italic; color: var(--accent); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .gallery-item { display: flex; flex-direction: column; gap: 15px; }
+  .gallery-placeholder {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--muted);
+    border-radius: 10px;
+  }
+  .gallery-caption { font-size: 0.85rem; color: var(--muted); text-align: center; padding-top: 10px; }
+
+  .pricing { padding: 150px 50px; border-top: 1px solid var(--line); }
+  .pricing-inner { max-width: 900px; margin: 0 auto; }
+  .pricing-header { margin-bottom: 80px; }
+  .pricing-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin-top: 20px;
+  }
+  .pricing-title .italic { font-style: italic; color: var(--accent); }
+  .pricing-list { display: flex; flex-direction: column; }
+  .pricing-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .pricing-item:first-child { border-top: 1px solid var(--line); }
+  .pricing-name h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 5px;
+  }
+  .pricing-name p { font-size: 0.9rem; color: var(--muted); }
+  .pricing-price {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--accent);
+    white-space: nowrap;
+    margin-left: 30px;
+  }
+  .pricing-note { margin-top: 40px; font-size: 0.85rem; color: var(--muted); font-style: italic; }
+
+  .steps { padding: 150px 50px; border-top: 1px solid var(--line); }
+  .steps-inner { max-width: 1200px; margin: 0 auto; }
+  .steps-header { margin-bottom: 80px; }
+  .steps-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin-top: 20px;
+  }
+  .steps-title .italic { font-style: italic; color: var(--accent); }
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .step {
+    padding: 40px 30px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(139,90,122,0.08);
+    border: 1px solid rgba(248,180,217,0.2);
+  }
+  .step-num {
+    font-family: 'Fraunces', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--accent);
+    opacity: 0.3;
+    margin-bottom: 20px;
+    line-height: 1;
+  }
+  .step h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 15px;
+  }
+  .step p { font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+
+  .reviews { padding: 150px 50px; border-top: 1px solid var(--line); }
+  .reviews-inner { max-width: 1200px; margin: 0 auto; }
+  .reviews-header { margin-bottom: 80px; }
+  .reviews-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin-top: 20px;
+  }
+  .reviews-title .italic { font-style: italic; color: var(--accent); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .review {
+    padding: 40px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(139,90,122,0.08);
+    border: 1px solid rgba(248,180,217,0.2);
+  }
+  .review-stars { color: var(--accent); font-size: 1.2rem; margin-bottom: 20px; letter-spacing: 2px; }
+  .review-text {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 30px;
+    color: var(--text);
+  }
+  .review-author { padding-top: 20px; border-top: 1px solid var(--line); }
+  .review-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 5px; }
+  .review-date { font-size: 0.8rem; color: var(--muted); }
+
+  .faq { padding: 150px 50px; border-top: 1px solid var(--line); }
+  .faq-inner { max-width: 900px; margin: 0 auto; }
+  .faq-header { margin-bottom: 80px; }
+  .faq-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin-top: 20px;
+  }
+  .faq-title .italic { font-style: italic; color: var(--accent); }
+  .faq-list { display: flex; flex-direction: column; }
+  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-item:first-child { border-top: 1px solid var(--line); }
+  .faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .faq-question:hover { padding-left: 20px; }
+  .faq-question h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    flex: 1;
+  }
+  .faq-icon {
+    font-size: 1.5rem;
+    color: var(--accent);
+    transition: transform 0.3s;
+  }
+  .faq-item.active .faq-icon { transform: rotate(45deg); }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+  .faq-item.active .faq-answer { max-height: 200px; padding-bottom: 30px; }
+  .faq-answer p { font-size: 1rem; line-height: 1.6; color: var(--muted); }
+
+  .certificates { padding: 150px 50px; border-top: 1px solid var(--line); }
+  .certificates-inner { max-width: 1200px; margin: 0 auto; }
+  .certificates-header { margin-bottom: 80px; }
+  .certificates-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    margin-top: 20px;
+  }
+  .certificates-title .italic { font-style: italic; color: var(--accent); }
+  .certificates-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+  .certificate { text-align: center; }
+  .certificate-placeholder {
+    aspect-ratio: 3/4;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--muted);
+    box-shadow: 0 10px 40px rgba(139,90,122,0.08);
+    border: 1px solid rgba(248,180,217,0.2);
+    margin-bottom: 15px;
+  }
+  .certificate p { font-size: 0.9rem; color: var(--muted); }
+
+  .cities { padding: 150px 50px; border-top: 1px solid var(--line); }
+  .cities-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 80px;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+  .cities-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .cities-header h2 .italic { font-style: italic; color: var(--accent); }
+  .cities-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .city {
+    background: var(--bg);
+    padding: 60px 50px;
+    transition: background 0.4s;
+    cursor: pointer;
+  }
+  .city:hover { background: #ebe6df; }
+  .city .city-name {
+    font-family: 'Fraunces', serif;
+    font-size: 3rem;
+    font-weight: 400;
+    margin-bottom: 15px;
+    letter-spacing: -0.02em;
+  }
+  .city .city-meta { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  .contact { padding: 150px 50px 80px; border-top: 1px solid var(--line); text-align: center; }
+  .contact-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+  }
+  .contact-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 10vw, 9rem);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 60px;
+  }
+  .contact-title .italic { font-style: italic; color: var(--accent); }
+  .contact-phone {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--text);
+    text-decoration: none;
+    display: inline-block;
+    padding: 20px 40px;
+    border: 1px solid var(--text);
+    border-radius: 100px;
+    transition: all 0.4s;
+    margin-bottom: 40px;
+  }
+  .contact-phone:hover { background: var(--text); color: var(--bg); }
+
+  footer {
+    padding: 40px 50px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ===== АДАПТИВКА ===== */
+  @media (max-width: 768px) {
+    nav { padding: 20px 25px; }
+    nav .logo { font-size: 1rem; }
+    nav .back { font-size: 0.75rem; padding: 8px 15px; }
+
+    .hero { padding: 120px 25px 60px; }
+    .hero-top { flex-direction: column; gap: 10px; font-size: 0.75rem; }
+    .hero-title { font-size: clamp(2.5rem, 12vw, 4rem); margin: 40px 0; }
+    .hero-bottom { grid-template-columns: 1fr; gap: 30px; }
+    .hero-bottom .col { font-size: 0.85rem; }
+    .cta-btn { padding: 15px 30px; font-size: 0.85rem; }
+
+    .marquee-track span { font-size: 2rem; padding: 0 20px; }
+
+    .about { padding: 80px 25px; grid-template-columns: 1fr; gap: 30px; }
+    .about-label { position: static; }
+    .about-text { font-size: 1.3rem; }
+
+    .advantages { padding: 80px 25px; }
+    .advantages-title { font-size: 2rem; }
+    .advantages-grid { grid-template-columns: 1fr; gap: 40px; }
+    .advantage-num { font-size: 2rem; }
+    .advantage h4 { font-size: 1.2rem; }
+
+    .gallery { padding: 80px 25px; }
+    .gallery-title { font-size: 2rem; }
+    .gallery-grid { grid-template-columns: 1fr; gap: 30px; }
+
+    .pricing { padding: 80px 25px; }
+    .pricing-title { font-size: 2rem; }
+    .pricing-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .pricing-price { font-size: 1.2rem; margin-left: 0; }
+
+    .steps { padding: 80px 25px; }
+    .steps-title { font-size: 2rem; }
+    .steps-grid { grid-template-columns: 1fr; gap: 20px; }
+    .step { padding: 30px 25px; }
+    .step-num { font-size: 3rem; }
+
+    .reviews { padding: 80px 25px; }
+    .reviews-title { font-size: 2rem; }
+    .reviews-grid { grid-template-columns: 1fr; gap: 30px; }
+    .review { padding: 30px 25px; }
+
+    .faq { padding: 80px 25px; }
+    .faq-title { font-size: 2rem; }
+    .faq-question h4 { font-size: 1.1rem; }
+
+    .certificates { padding: 80px 25px; }
+    .certificates-title { font-size: 2rem; }
+    .certificates-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    .cities { padding: 80px 25px; }
+    .cities-header h2 { font-size: 2rem; }
+    .cities-grid { grid-template-columns: 1fr; }
+    .city { padding: 40px 30px; }
+    .city .city-name { font-size: 2rem; }
+
+    .contact { padding: 80px 25px 60px; }
+    .contact-title { font-size: 2.5rem; }
+    .contact-phone { font-size: 1.3rem; padding: 15px 30px; }
+
+    footer { padding: 30px 25px; flex-direction: column; gap: 15px; text-align: center; }
+
+    /* Горизонтальный скролл → вертикальный */
+    .services-section { height: auto !important; }
+    .services-sticky { position: relative !important; height: auto !important; padding: 0 25px; }
+    .services-header { position: relative; top: auto; left: auto; padding: 40px 0 20px; }
+    .services-track { flex-direction: column; padding: 0; transform: none !important; }
+    .service-card { width: 100%; height: auto; min-height: 400px; }
+    .scroll-progress, .scroll-hint { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-title { font-size: 2.5rem; }
+    .hero-sub { font-size: 1rem; }
+    .advantages-title, .gallery-title, .pricing-title, .steps-title,
+    .reviews-title, .faq-title, .certificates-title, .cities-header h2 {
+      font-size: 1.8rem;
+    }
+    .service-card h3 { font-size: 1.8rem; }
+    .city .city-name { font-size: 1.8rem; }
+    .contact-title { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Эльнара / 2026</div>
+  <a href="index.html" class="back">← Все дизайны</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-top">
+    <div>Косметолог-эстетист</div>
+    <div>Челябинск · Щучье</div>
+  </div>
+
+  <h1 class="hero-title">
+    <span class="line"><span>Красота</span></span>
+    <span class="line"><span class="italic">без</span> <span>операций</span></span>
+    <span class="line"><span>и восстановления</span></span>
+  </h1>
+
+  <div class="hero-bottom">
+    <div class="col">
+      <strong>О мастере</strong>
+      Дипломированный косметолог-эстетист. Все свидетельства государственного образца.
+    </div>
+    <div class="col">
+      <strong>Специализация</strong>
+      Аппаратная коррекция фигуры, косметология лица и тела, гирудотерапия.
+    </div>
+    <div class="col">
+      <strong>Запись</strong>
+      <a href="#contact" class="cta-btn">Записаться <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Липосоникс</span><span>·</span>
+    <span>SMAS-лифтинг</span><span>·</span>
+    <span>RF-лифтинг</span><span>·</span>
+    <span>Без операций</span><span>·</span>
+    <span>Гос. диплом</span><span>·</span>
+    <span>Липосоникс</span><span>·</span>
+    <span>SMAS-лифтинг</span><span>·</span>
+    <span>RF-лифтинг</span><span>·</span>
+    <span>Без операций</span><span>·</span>
+    <span>Гос. диплом</span><span>·</span>
+  </div>
+</div>
+
+<section class="about">
+  <div class="about-label">[ 01 / Обо мне ]</div>
+  <div class="about-text">
+    Меня зовут <span class="highlight">Эльнара</span>. Я помогаю женщинам и мужчинам сохранять <span class="highlight">молодость</span>, красоту и уверенность в себе — без хирургического вмешательства и долгого восстановления.
+  </div>
+</section>
+
+<section class="services-section">
+  <div class="services-sticky">
+    <div class="services-header">[ 02 / Услуги — листайте вправо ]</div>
+
+    <div class="services-track">
+      <div class="service-card">
+        <div><div class="num">01</div><div class="tag">Фигура</div></div>
+        <div>
+          <h3>Липосоникс</h3>
+          <p>Безоперационная коррекция фигуры. Ультразвуковое воздействие разрушает жировые клетки без боли, без разрезов, без периода восстановления. Результат виден после первой процедуры.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div><div class="num">02</div><div class="tag">Лицо и тело</div></div>
+        <div>
+          <h3>SMAS-лифтинг</h3>
+          <p>Аппаратная подтяжка кожи на уровне SMAS-слоя — там, где работают хирурги. Без разрезов. Видимый лифтинг-эффект сразу после процедуры, нарастающий в течение 3 месяцев.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div><div class="num">03</div><div class="tag">Омоложение</div></div>
+        <div>
+          <h3>RF-лифтинг</h3>
+          <p>Микроигольчатый радиолифтинг. Сочетание механического и термического воздействия запускает синтез коллагена. Тургор, текстура, тонус — всё улучшается.</p>
+        </div>
+      </div>
+
+      <div class="service-card" style="background: var(--accent);">
+        <div><div class="num" style="color: var(--bg);">✦</div><div class="tag" style="border-color: rgba(245,241,236,0.5);">Запись</div></div>
+        <div>
+          <h3>Запишитесь<br>на приём</h3>
+          <p>Подберём процедуру под ваши задачи. Первая консультация — бесплатно.</p>
+          <a href="#contact" class="cta-btn" style="background: var(--bg); color: var(--text); margin-top: 30px;">Связаться <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
+    <div class="scroll-hint"><span>Листайте</span><span class="arrow-icon">→</span></div>
+  </div>
+</section>
+
+<section class="advantages">
+  <div class="advantages-inner">
+    <div class="advantages-header">
+      <div class="about-label">[ 03 / Почему я ]</div>
+      <h2 class="advantages-title">Преимущества <span class="italic">работы</span> со мной</h2>
+    </div>
+    <div class="advantages-grid">
+      <div class="advantage"><div class="advantage-num">01</div><h4>Государственный диплом</h4><p>Все свидетельства государственного образца. Работаю строго по протоколам.</p></div>
+      <div class="advantage"><div class="advantage-num">02</div><h4>Без операций и разрезов</h4><p>Аппаратные методики. Никакого хирургического вмешательства, шрамов и долгого восстановления.</p></div>
+      <div class="advantage"><div class="advantage-num">03</div><h4>Результат после первой процедуры</h4><p>Видимый эффект сразу. Нарастающий результат в течение 2-3 месяцев после курса.</p></div>
+      <div class="advantage"><div class="advantage-num">04</div><h4>Индивидуальный подход</h4><p>Подбираю процедуру под ваши задачи. Бесплатная консультация перед началом курса.</p></div>
+      <div class="advantage"><div class="advantage-num">05</div><h4>Два города</h4><p>Принимаю в Челябинске и Щучьем. Выбирайте удобный адрес при записи.</p></div>
+      <div class="advantage"><div class="advantage-num">06</div><h4>Комфортная атмосфера</h4><p>Уютные кабинеты, стерильность, внимательное отношение к каждому клиенту.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-header">
+      <div class="about-label">[ 04 / Результаты ]</div>
+      <h2 class="gallery-title">Работы <span class="italic">до и после</span></h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, #f8e1ef, #f5f1ec);">До</div>
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, #e8d5e0, #ebe6df);">После</div>
+        <div class="gallery-caption">SMAS-лифтинг лица · 1 процедура</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, #f0e5ec, #f5f1ec);">До</div>
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, #e5d8e2, #ebe6df);">После</div>
+        <div class="gallery-caption">RF-лифтинг · курс 5 процедур</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, #f5e8ef, #f5f1ec);">До</div>
+        <div class="gallery-placeholder" style="background: linear-gradient(135deg, #e8dde5, #ebe6df);">После</div>
+        <div class="gallery-caption">Липосоникс · курс 3 процедуры</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="pricing-inner">
+    <div class="pricing-header">
+      <div class="about-label">[ 05 / Стоимость ]</div>
+      <h2 class="pricing-title">Прайс-<span class="italic">лист</span></h2>
+    </div>
+    <div class="pricing-list">
+      <div class="pricing-item"><div class="pricing-name"><h4>Липосоникс</h4><p>Безоперационная коррекция фигуры</p></div><div class="pricing-price">от 3 500 ₽</div></div>
+      <div class="pricing-item"><div class="pricing-name"><h4>SMAS-лифтинг лица</h4><p>Подтяжка кожи лица</p></div><div class="pricing-price">от 8 000 ₽</div></div>
+      <div class="pricing-item"><div class="pricing-name"><h4>SMAS-лифтинг тела</h4><p>Подтяжка кожи тела</p></div><div class="pricing-price">от 12 000 ₽</div></div>
+      <div class="pricing-item"><div class="pricing-name"><h4>RF-лифтинг лица</h4><p>Микроигольчатое омоложение</p></div><div class="pricing-price">от 5 000 ₽</div></div>
+      <div class="pricing-item"><div class="pricing-name"><h4>RF-лифтинг тела</h4><p>Восстановление тургора кожи</p></div><div class="pricing-price">от 7 000 ₽</div></div>
+      <div class="pricing-item"><div class="pricing-name"><h4>Консультация</h4><p>Бесплатная первичная консультация</p></div><div class="pricing-price">Бесплатно</div></div>
+    </div>
+    <div class="pricing-note">* Точная стоимость определяется после консультации. Возможны курсы процедур со скидкой.</div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="steps-inner">
+    <div class="steps-header">
+      <div class="about-label">[ 06 / Как записаться ]</div>
+      <h2 class="steps-title">Четыре <span class="italic">шага</span> к красоте</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step"><div class="step-num">01</div><h4>Оставьте заявку</h4><p>Заполните форму на сайте или позвоните по телефону</p></div>
+      <div class="step"><div class="step-num">02</div><h4>Бесплатная консультация</h4><p>Обсудим ваши задачи и подберём процедуру</p></div>
+      <div class="step"><div class="step-num">03</div><h4>Процедура</h4><p>Проведём процедуру в комфортной атмосфере</p></div>
+      <div class="step"><div class="step-num">04</div><h4>Результат</h4><p>Наслаждайтесь эффектом молодой кожи</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header">
+      <div class="about-label">[ 07 / Отзывы ]</div>
+      <h2 class="reviews-title">Что говорят <span class="italic">клиенты</span></h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Делала SMAS-лифтинг лица. Результат превзошёл ожидания! Кожа подтянулась, овал лица стал чётче. Эльнара — профессионал своего дела."</p>
+        <div class="review-author"><div class="review-name">Анна М.</div><div class="review-date">Челябинск · Октябрь 2026</div></div>
+      </div>
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Прошла курс RF-лифтинга. Кожа стала более упругой, морщины разгладились. Очень довольна результатом и атмосферой на процедурах."</p>
+        <div class="review-author"><div class="review-name">Елена К.</div><div class="review-date">Щучье · Ноябрь 2026</div></div>
+      </div>
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Липосоникс — это находка! Ушли жировые отложения на животе, которые не уходили годами. Без боли, без операций. Рекомендую!"</p>
+        <div class="review-author"><div class="review-name">Мария С.</div><div class="review-date">Челябинск · Декабрь 2026</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <div class="about-label">[ 08 / Вопросы ]</div>
+      <h2 class="faq-title">Частые <span class="italic">вопросы</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-question"><h4>Больно ли делать процедуры?</h4><span class="faq-icon">+</span></div><div class="faq-answer"><p>Все процедуры комфортны. Липосоникс и SMAS-лифтинг переносятся легко, возможно лёгкое покалывание. RF-лифтинг — минимальный дискомфорт.</p></div></div>
+      <div class="faq-item"><div class="faq-question"><h4>Сколько процедур нужно для результата?</h4><span class="faq-icon">+</span></div><div class="faq-answer"><p>SMAS-лифтинг — достаточно 1 процедуры. RF-лифтинг — курс 3-5 процедур. Липосоникс — 1-3 процедуры в зависимости от зоны.</p></div></div>
+      <div class="faq-item"><div class="faq-question"><h4>Есть ли противопоказания?</h4><span class="faq-icon">+</span></div><div class="faq-answer"><p>Да, как у любых аппаратных методик. Беременность, онкология, воспаления в зоне воздействия. Точный список обсудим на консультации.</p></div></div>
+      <div class="faq-item"><div class="faq-question"><h4>Как долго держится результат?</h4><span class="faq-icon">+</span></div><div class="faq-answer"><p>SMAS-лифтинг — 1-2 года. RF-лифтинг — 6-12 месяцев. Липосоникс — при правильном питании результат сохраняется долго.</p></div></div>
+      <div class="faq-item"><div class="faq-question"><h4>Можно ли совмещать процедуры?</h4><span class="faq-icon">+</span></div><div class="faq-answer"><p>Да, многие клиенты комбинируют процедуры для максимального эффекта. Подберём оптимальную программу на консультации.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="certificates">
+  <div class="certificates-inner">
+    <div class="certificates-header">
+      <div class="about-label">[ 09 / Документы ]</div>
+      <h2 class="certificates-title">Сертификаты <span class="italic">и дипломы</span></h2>
+    </div>
+    <div class="certificates-grid">
+      <div class="certificate"><div class="certificate-placeholder">Диплом</div><p>Косметолог-эстетист</p></div>
+      <div class="certificate"><div class="certificate-placeholder">Сертификат</div><p>Аппаратная коррекция фигуры</p></div>
+      <div class="certificate"><div class="certificate-placeholder">Сертификат</div><p>SMAS-лифтинг</p></div>
+      <div class="certificate"><div class="certificate-placeholder">Сертификат</div><p>RF-лифтинг</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cities">
+  <div class="cities-header">
+    <h2>Два <span class="italic">города</span><br>один мастер</h2>
+    <div style="font-size: 0.9rem; max-width: 300px; line-height: 1.6; color: var(--muted);">Принимаю в Челябинске и Щучьем. Выберите удобный адрес при записи.</div>
+  </div>
+  <div class="cities-grid">
+    <div class="city"><div class="city-name">Челябинск</div><div class="city-meta">Центр города · Удобная парковка · Рядом с остановкой</div></div>
+    <div class="city"><div class="city-name">Щучье</div><div class="city-meta">Уютный кабинет · Тихое место · Запись по предварительной договорённости</div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-label">[ 10 / Контакт ]</div>
+  <h2 class="contact-title">Запись <span class="italic">онлайн</span></h2>
+  <a href="tel:+79511205864" class="contact-phone">8 951 120-58-64</a>
+  <div style="margin-top: 30px;">
+    <a href="https://wa.me/79511205864" class="cta-btn">Написать в WhatsApp <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Эльнара</div>
+  <div>Дизайн #1 — Editorial</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+  const lenis = new Lenis({ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const titleLines = document.querySelectorAll('.hero-title .line span');
+  gsap.to(titleLines, { y: 0, duration: 1.2, ease: 'expo.out', stagger: 0.15, delay: 0.3 });
+
+  window.addEventListener('load', () => {
+    const track = document.querySelector('.services-track');
+    const section = document.querySelector('.services-section');
+    const progressBar = document.querySelector('.scroll-progress-bar');
+    const scrollHint = document.querySelector('.scroll-hint');
+
+    if (!track || !section) return;
+    if (window.innerWidth <= 768) return;
+
+    const card = track.querySelector('.service-card');
+    const cardWidth = card.offsetWidth;
+    const gap = 40;
+    const cardsCount = track.querySelectorAll('.service-card').length;
+    const trackFullWidth = cardsCount * cardWidth + (cardsCount - 1) * gap;
+    const viewportWidth = window.innerWidth;
+    const scrollDistance = trackFullWidth - viewportWidth + 100;
+
+    section.style.height = `${scrollDistance + window.innerHeight}px`;
+
+    gsap.to(track, {
+      x: -scrollDistance,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: 'bottom bottom',
+        pin: '.services-sticky',
+        scrub: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          if (progressBar) progressBar.style.width = (self.progress * 100) + '%';
+          if (scrollHint) scrollHint.style.opacity = self.progress > 0.05 ? '0' : '1';
+        }
+      }
+    });
+  });
+
+  gsap.utils.toArray('.about-text, .city, .contact-title, .advantage, .review, .step, .certificate').forEach(el => {
+    gsap.from(el, {
+      y: 60, opacity: 0, duration: 1, ease: 'expo.out',
+      scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+    });
+  });
+
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const isActive = item.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+      if (!isActive) item.classList.add('active');
+    });
+  });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 250);
+  });
+</script>
+
+</body>
+</html>
