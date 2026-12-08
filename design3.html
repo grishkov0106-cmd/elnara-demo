@@ -390,6 +390,7 @@ footer a:hover { color:var(--accent); }
     <a href="#results" data-spy="results">Результаты</a>
     <a href="#salon" data-spy="salon">Салон</a>
     <a href="#reviews" data-spy="reviews">Отзывы</a>
+    <a href="#contra" data-spy="contra">Противопоказания</a>
     <a href="#contact" data-spy="contact">Контакты</a>
   </div>
   <div class="nav-right">
@@ -406,6 +407,7 @@ footer a:hover { color:var(--accent); }
   <a class="m-link" href="#salon">Салон <small>11</small></a>
   <a class="m-link" href="#reviews">Отзывы <small>07</small></a>
   <a class="m-link" href="#faq">Вопросы <small>08</small></a>
+  <a class="m-link" href="#contra">Противопоказания</a>
   <a class="m-link" href="#contact">Контакты <small>13</small></a>
   <a class="btn m-cta" href="#booking">Записаться онлайн →</a>
   <a class="m-phone" href="tel:+79511205864">8 951 120-58-64</a>
@@ -1056,7 +1058,7 @@ footer a:hover { color:var(--accent); }
   var spyLinks = document.querySelectorAll('[data-spy]');
   if ('IntersectionObserver' in window) {
     var spy = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) spyLinks.forEach(function (l) { l.classList.toggle('active', l.dataset.spy === en.target.id); }); }); }, { rootMargin: '-40% 0px -55% 0px' });
-    ['services','pricing','results','salon','reviews','contact'].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+    ['services','pricing','results','salon','reviews','contra','contact'].forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
   }
   var heroWords = document.querySelectorAll('#heroTitle .word span');
   if (hasGsap) {
