@@ -731,6 +731,155 @@ footer a:hover { color:var(--accent); }
   </div>
 </section>
 
+<style>
+.contra-tabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:30px; }
+.contra-tab { padding:12px 24px; border:1px solid var(--border); background:var(--surface); color:var(--muted); border-radius:100px; cursor:pointer; font-family:'Inter',sans-serif; font-size:.9rem; transition:all .25s; }
+.contra-tab:hover { color:var(--text); border-color:rgba(220,20,60,0.5); }
+.contra-tab.active { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:500; }
+.contra-panel { display:none; }
+.contra-panel.active { display:block; }
+.contra-grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+.contra-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:26px 24px; }
+.contra-panel.active .contra-card { animation:fadeUp .5s cubic-bezier(.22,1,.36,1) both; }
+.contra-panel.active .contra-card:nth-child(2){animation-delay:.08s;}
+.contra-panel.active .contra-card:nth-child(3){animation-delay:.16s;}
+.contra-card.abs { border-color:rgba(220,20,60,0.45); }
+.contra-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+.contra-head h4 { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:400; }
+.contra-badge { font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; padding:6px 12px; border-radius:100px; border:1px solid var(--border); color:var(--muted); white-space:nowrap; }
+.contra-card.abs .contra-badge { background:var(--accent); border-color:var(--accent); color:#fff; }
+.contra-card ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.contra-card li { position:relative; padding-left:18px; font-size:.9rem; line-height:1.55; color:var(--muted); font-weight:300; }
+.contra-card li::before { content:''; position:absolute; left:0; top:.5em; width:6px; height:6px; border-radius:50%; background:var(--muted); }
+.contra-card.abs li::before { background:var(--accent); }
+.contra-card li b { color:var(--text); font-weight:500; }
+.contra-note { margin-top:26px; font-size:.8rem; color:var(--muted); font-style:italic; line-height:1.6; }
+@media (max-width:900px){ .contra-grid{grid-template-columns:1fr;} }
+</style>
+
+<section class="section contra" id="contra">
+  <div class="section-inner">
+    <div class="section-header">
+      <div><div class="label">Безопасность</div><h2>Противо<span class="italic">показания</span></h2></div>
+      <div class="count">Памятка</div>
+    </div>
+    <div class="contra-tabs" role="tablist">
+      <button class="contra-tab active" type="button" data-contra="smas">SMAS-лифтинг</button>
+      <button class="contra-tab" type="button" data-contra="rf">RF-лифтинг</button>
+      <button class="contra-tab" type="button" data-contra="lipo">Липосоникс</button>
+    </div>
+    <div class="contra-panels">
+      <div class="contra-panel active" data-panel="smas">
+        <div class="contra-grid">
+          <div class="contra-card abs">
+            <div class="contra-head"><h4>Абсолютные</h4><span class="contra-badge">процедура запрещена</span></div>
+            <ul>
+              <li>Онкологические заболевания</li>
+              <li>Кардиостимулятор, металлические импланты в зоне воздействия (кроме зубных)</li>
+              <li>Эпилепсия и тяжёлые неврологические расстройства</li>
+              <li>Аутоиммунные заболевания соединительной ткани</li>
+              <li>Нарушения свёртываемости крови, склонность к келоидным рубцам</li>
+              <li>Тяжёлые сердечно-сосудистые патологии, декомпенсированный сахарный диабет</li>
+            </ul>
+          </div>
+          <div class="contra-card">
+            <div class="contra-head"><h4>Относительные и временные</h4><span class="contra-badge">откладывают / индивидуально</span></div>
+            <ul>
+              <li>Беременность и период грудного вскармливания</li>
+              <li>Острые инфекции, повышенная температура, обострение хронических болезней</li>
+              <li>Воспаления кожи в зоне обработки: акне, дерматит, герпес, повреждения, открытые раны</li>
+              <li>Недавние агрессивные процедуры (нитевой лифтинг, филлеры) — пауза по рекомендации врача</li>
+              <li>Приём антикоагулянтов</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="contra-panel" data-panel="rf">
+        <div class="contra-grid">
+          <div class="contra-card abs">
+            <div class="contra-head"><h4>Абсолютные</h4><span class="contra-badge">процедура запрещена</span></div>
+            <ul>
+              <li>Онкологические заболевания любой локализации</li>
+              <li>Беременность и период грудного вскармливания</li>
+              <li>Кардиостимулятор, дефибриллятор или металлические импланты в зоне обработки</li>
+              <li>Тяжёлые нарушения свёртываемости крови, гемофилия</li>
+              <li>Эпилепсия и тяжёлые неврологические расстройства</li>
+              <li>Аутоиммунные заболевания соединительной ткани (красная волчанка, склеродермия и др.)</li>
+              <li>Склонность к келоидным и гипертрофическим рубцам</li>
+              <li>Злокачественные и доброкачественные новообразования в зоне воздействия</li>
+            </ul>
+          </div>
+          <div class="contra-card">
+            <div class="contra-head"><h4>Временные</h4><span class="contra-badge">откладывают до выздоровления</span></div>
+            <ul>
+              <li>Острые инфекционные заболевания, ОРВИ, повышенная температура</li>
+              <li>Обострение хронических заболеваний</li>
+              <li>Воспаления кожи в зоне обработки: акне, герпес, дерматиты, повреждения, открытые раны</li>
+              <li>Недавние агрессивные процедуры: химические пилинги, лазерная шлифовка, филлеры/ботулотоксин — пауза по рекомендации врача</li>
+              <li>Свежий загар, солнечные ожоги</li>
+            </ul>
+          </div>
+          <div class="contra-card">
+            <div class="contra-head"><h4>Относительные</h4><span class="contra-badge">решает врач индивидуально</span></div>
+            <ul>
+              <li>Сахарный диабет (особенно в стадии декомпенсации)</li>
+              <li>Приём антикоагулянтов, системных ретиноидов, иммуносупрессоров</li>
+              <li>Выраженный купероз, розацеа в активной фазе</li>
+              <li>Наличие филлеров, нитей, бионитей в зоне воздействия</li>
+              <li>Возраст до 18 лет</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="contra-panel" data-panel="lipo">
+        <div class="contra-grid">
+          <div class="contra-card abs">
+            <div class="contra-head"><h4>Абсолютные</h4><span class="contra-badge">процедура запрещена</span></div>
+            <ul>
+              <li>Беременность и период грудного вскармливания</li>
+              <li>Онкологические заболевания любой локализации</li>
+              <li>Кардиостимулятор или другие имплантированные электронные устройства</li>
+              <li>Сахарный диабет в стадии декомпенсации</li>
+              <li>Тяжёлые заболевания печени и почек</li>
+              <li>Нарушения свёртываемости крови, приём антикоагулянтов</li>
+              <li>Аутоиммунные заболевания системного характера</li>
+              <li>Эпилепсия и судорожные расстройства</li>
+              <li>Выраженное ожирение (ИМТ ≥ 30) — аппаратные методики неэффективны при общем избытке веса</li>
+              <li>Грыжи в зоне предполагаемого воздействия (пупочная, белой линии живота и др.)</li>
+            </ul>
+          </div>
+          <div class="contra-card">
+            <div class="contra-head"><h4>Временные</h4><span class="contra-badge">откладывают до выздоровления</span></div>
+            <ul>
+              <li>Острые инфекционные заболевания, повышенная температура</li>
+              <li>Воспаления кожи и подкожной клетчатки в зоне обработки: герпес, акне, дерматит, экзема, грибковые и бактериальные инфекции</li>
+              <li>Повреждения кожи, недавние шрамы, рубцы, объёмные разрастания соединительной ткани в области воздействия</li>
+              <li><b>Металлические предметы в зоне обработки (штифты, пирсинг) — убираются перед процедурой</b></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="contra-note">Памятка носит информационный характер. Окончательное решение о возможности процедуры принимает мастер на консультации.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.contra-tab');
+  var panels = document.querySelectorAll('.contra-panel');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){x.classList.remove('active');});
+      panels.forEach(function(p){p.classList.remove('active');});
+      t.classList.add('active');
+      var target = document.querySelector('.contra-panel[data-panel="'+t.dataset.contra+'"]');
+      if(target) target.classList.add('active');
+    });
+  });
+})();
+</script>
+
 <section class="section booking" id="booking">
   <div class="section-inner">
     <div class="section-header">
